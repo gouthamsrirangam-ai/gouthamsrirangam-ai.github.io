@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goutham Srirangam — ML Engineer</title>
+<meta name="description" content="Goutham Srirangam — ML engineer working on reinforcement learning, LLM post-training and evaluation. Experience, projects and writing.">
+<meta name="theme-color" content="#1c1c1d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Goutham Srirangam">
+<meta property="og:description" content="Post-training LLMs from first principles.">
+<meta property="og:image" content="assets/photo.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c1c1d'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' text-anchor='middle' fill='%23edebe7'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1c1c1d; --bg-2:#212226; --layer:#242a36; --layer-dark:#16181d;
+  --line:#3a3c42; --line-2:#2c2e33;
+  --text:#edebe7; --text-2:#c8c5bf; --muted:#8f8c86; --faint:#66645f;
+  --accent:#5aa2ff;
+  --c-exp:#338ced; --c-proj:#e76624; --c-write:#00a888;
+  --serif-d:'EB Garamond','Cormorant Garamond',Garamond,Georgia,serif;
+  --serif:'Source Serif 4','Source Serif Pro',Georgia,'Times New Roman',serif;
+  --sans:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+[hidden]{display:none!important}
+
+.page{max-width:1480px;margin:0 auto;padding:0 64px 56px;position:relative}
+.std-toggle{position:absolute;top:10px;right:64px;font-size:13px;color:var(--muted);text-decoration:none}
+.std-toggle:hover{color:var(--text)}
+
+/* ---------- header ---------- */
+.top{padding-top:46px}
+.name{font-family:var(--serif-d);font-weight:500;font-size:clamp(46px,5.2vw,72px);line-height:1;margin:0;letter-spacing:.004em}
+.tagline{font-family:var(--serif);font-size:21px;margin:12px 0 0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:18px 40px;flex-wrap:wrap;margin-top:30px}
+.links{display:flex;flex-wrap:wrap;gap:8px 26px}
+.links a{display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:500;text-decoration:none}
+.links a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.links svg{width:17px;height:17px;flex:none}
+.controls{display:flex;align-items:center;gap:10px 46px;flex-wrap:wrap}
+.tabgroup{display:flex;gap:4px 24px;flex-wrap:wrap}
+.tab{background:none;border:0;padding:6px 0;cursor:pointer;font-size:17px;color:#d3d0ca;position:relative}
+.tab:hover{color:#fff}
+.filters .tab[aria-pressed="true"]{color:#fff}
+.filters .tab[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:#fff}
+.views .tab[aria-pressed="true"]{color:#fff;font-weight:600}
+.reset{background:none;border:0;padding:6px;margin-left:-8px;cursor:pointer;color:var(--accent);display:inline-flex}
+.reset svg{width:19px;height:19px}
+.reset:hover{color:#8cc0ff}
+
+/* ---------- layout ---------- */
+.app{display:grid;grid-template-columns:260px minmax(0,1fr) 300px;gap:52px;margin-top:46px;align-items:start}
+.app:not([data-view="skills"]) .stage{grid-column:2 / 4}
+.app:not([data-view="skills"]) .entries{display:none}
+/* skills view: profile on the left; topics across the top, the skills stack below them */
+.app[data-view="skills"]{row-gap:34px}
+.app[data-view="skills"] .profile{grid-column:1;grid-row:1 / span 2}
+.app[data-view="skills"] .entries{grid-column:2 / 4;grid-row:1}
+.app[data-view="skills"] .stage{grid-column:2 / 4;grid-row:2}
+
+/* ---------- profile column ---------- */
+.profile{position:sticky;top:24px}
+.photo{margin:0;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#2a2c31;border:1px solid var(--line-2)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:12.5px;color:var(--text-2);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 10px}
+.status i{width:7px;height:7px;border-radius:50%;background:#0aac23;box-shadow:0 0 0 3px rgba(10,172,35,.2)}
+.summary{font-family:var(--serif);font-size:16.5px;line-height:1.62;color:var(--text-2);margin:14px 0 0}
+.facts{margin:20px 0 0;padding-top:18px;border-top:1px solid var(--line-2);display:grid;gap:10px}
+.facts div{display:grid;grid-template-columns:58px 1fr;gap:10px}
+.facts dt{color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-size:10.5px;padding-top:3px}
+.facts dd{margin:0;color:var(--text-2);font-size:13.5px;line-height:1.45}
+.facts a{text-underline-offset:3px;text-decoration-color:var(--faint)}
+
+/* ---------- views ---------- */
+.view{display:none}
+.view.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+svg text{font-family:var(--serif)}
+.empty{color:var(--muted);font-family:var(--serif);font-size:17px;padding:40px 0}
+.caption{font-size:12.5px;color:var(--muted);line-height:1.5;margin:10px 0 0;max-width:620px}
+
+/* badges */
+.badge{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid #4a4d55;border-radius:4px;font:700 9px/1 var(--sans);letter-spacing:.02em;color:var(--text-2);flex:none}
+.badge svg{width:15px;height:15px}
+img.badge{border:0;object-fit:contain}
+
+/* attention */
+.attn-wrap{display:flex;gap:28px 30px;align-items:flex-start;flex-wrap:wrap}
+.attn-wrap svg{flex:none;max-width:100%;height:auto;overflow:visible}
+.rlabel,.clabel{cursor:pointer}
+.rlabel text{fill:var(--text);font-size:15px;transition:fill .12s}
+.clabel text{fill:#9b978f;font-size:13px;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.clabel line{stroke:#4a4c52;stroke-width:1}
+.clabel line.on{stroke:#b9b6b0}
+.attn.focus .rlabel text{fill:#77746e}
+.attn.focus .rlabel.on text{fill:#fff}
+.clabel.on text{fill:#fff}
+.clabel.on line{stroke:#9b978f}
+.cell{cursor:pointer}
+.readout{flex:1 1 200px;max-width:290px;min-width:190px;font-size:13.5px;line-height:1.55;color:var(--text-2);padding-top:6px}
+.readout h4{font:600 11px var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.readout .q{font-family:var(--serif);font-size:18px;color:var(--text);line-height:1.3}
+.readout .arrow{color:var(--muted);font-size:13px;margin:4px 0}
+.readout .w{font:600 26px/1 var(--sans);color:#a9d1ff;margin:12px 0 2px}
+.readout .chips{margin-top:12px}
+.ramp{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:11.5px;color:var(--muted)}
+.ramp span.bar{display:block;width:120px;height:8px;border-radius:2px}
+
+/* map */
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--text-2);margin:0 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.map svg{display:block;width:100%;height:auto}
+.node{cursor:pointer}
+.node text{font-size:14px;fill:var(--text);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;transition:opacity .15s}
+.node circle{transition:opacity .15s}
+.edge{transition:opacity .15s}
+.map.focus .node:not(.on){opacity:.22}
+.map.focus .edge:not(.on){opacity:.04}
+
+/* skills */
+.stack{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:26px;align-items:center}
+.layer-label{font-size:15px;color:var(--muted);text-align:right;white-space:nowrap}
+.layer{background:var(--layer);border-radius:3px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px 12px;justify-content:center;min-height:66px;align-items:center}
+.layer.dark{background:var(--layer-dark)}
+.uparrow{grid-column:2;height:30px;position:relative}
+.uparrow::before{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:1px;background:#4b4e56}
+.uparrow::after{content:"";position:absolute;left:calc(50% - 3px);top:2px;border:3px solid transparent;border-bottom:5px solid #4b4e56;border-top:0}
+.chip{font:400 15px/1 var(--sans);padding:8px 13px;border:1px solid #4a4e58;background:#1b1e24;color:#ececec;border-radius:2px;cursor:pointer;transition:color .12s,border-color .12s,background .12s}
+.chip:hover{border-color:#8d94a3}
+.stack.focus .chip:not(.hot),.chip.unused{color:#5c606a;border-color:#30333a;background:#1d2026}
+.chip.hot{border-color:#c9d2e3;color:#fff}
+.chip.pinned{background:#263347}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips .t{font:400 12.5px/1 var(--sans);padding:5px 8px;border:1px solid #3f424a;border-radius:2px;color:var(--text-2)}
+
+/* topics band (skills view): one column per group, across the top */
+.entries{display:flex;flex-wrap:wrap;justify-content:space-between;gap:22px 44px;padding:2px 0 28px;border-bottom:1px solid var(--line-2)}
+.ecol{min-width:0}
+.egroup + .egroup{margin-top:22px}
+.egroup h3{font:600 10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:0 0 6px}
+.entry{display:block;width:100%;text-align:left;background:none;border:0;padding:4px 0;cursor:pointer;font-family:var(--serif);font-size:17px;line-height:1.3;color:var(--text);transition:opacity .15s}
+.entry .badge{display:inline-flex;vertical-align:-4px;margin-left:8px}
+.entry:hover{color:#fff}
+.entries.focus .entry:not(.hot){opacity:.28}
+
+/* drawer + tooltip */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:19}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(480px,100%);background:#202125;border-left:1px solid var(--line);transform:translateX(102%);transition:transform .26s ease;overflow-y:auto;padding:26px 34px 44px;z-index:20}
+.drawer.open{transform:none}
+.drawer .close{position:absolute;top:16px;right:18px;background:none;border:0;color:var(--muted);cursor:pointer;padding:6px;display:inline-flex}
+.drawer .close:hover{color:var(--text)}
+.drawer .kicker{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:10px 0 10px;display:flex;align-items:center;gap:8px}
+.drawer .kicker i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.drawer h2{font-family:var(--serif);font-weight:600;font-size:27px;line-height:1.2;margin:0}
+.drawer .sub{font-family:var(--serif);font-style:italic;color:var(--text-2);font-size:16.5px;margin:8px 0 0}
+.drawer .when{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.drawer ul{margin:20px 0 0;padding-left:18px;font-family:var(--serif);font-size:16px;line-height:1.6;color:var(--text-2)}
+.drawer li + li{margin-top:9px}
+.drawer .chips{margin-top:22px}
+.dlinks{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.dlinks a{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;text-decoration:none;border:1px solid #4a4e58;padding:8px 12px;border-radius:3px}
+.dlinks a:hover{border-color:#9aa1ae;background:#262830}
+.dlinks svg{width:15px;height:15px}
+.tip{position:fixed;z-index:30;pointer-events:none;background:#2a2c32;border:1px solid #3d4048;border-radius:6px;padding:9px 11px;font-size:13px;line-height:1.45;color:var(--text);max-width:300px;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;transition:opacity .1s}
+.tip.show{opacity:1}
+.tip b{font-weight:600}
+.tip .m{color:var(--muted)}
+
+/* ---------- standard view ---------- */
+.std{max-width:800px;margin:44px 0 0}
+.std-intro{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:start}
+.std-intro .photo{width:150px}
+.std-intro .summary{margin-top:0}
+.std section{margin-top:46px}
+.std h2{font:600 11.5px var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;padding-bottom:10px;border-bottom:1px solid var(--line-2)}
+.std article{padding:18px 0;border-bottom:1px solid var(--line-2)}
+.std .hd{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+.std h3{font-family:var(--serif);font-weight:600;font-size:19px;margin:0}
+.std h3 a{text-decoration:none}
+.std h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.std .dt{font-size:13px;color:var(--muted);white-space:nowrap}
+.std .rl{font-family:var(--serif);font-style:italic;color:var(--text-2);font-size:15.5px;margin:4px 0 0}
+.std ul{margin:10px 0 0;padding-left:18px;font-family:var(--serif);font-size:15.5px;line-height:1.6;color:var(--text-2)}
+.std .chips{margin-top:12px}
+.std .srow{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:14.5px}
+.std .srow b{font-weight:500;color:var(--muted)}
+.std .srow span{color:var(--text-2)}
+
+footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--line-2);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--faint)}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--text)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1200px){
+  .page{padding:0 40px 48px}
+  .std-toggle{right:40px}
+  .app{grid-template-columns:minmax(0,1fr) 270px;gap:40px}
+  .app .stage{grid-column:1 / 2}
+  .app:not([data-view="skills"]) .stage{grid-column:1 / 3}
+  .profile{grid-column:1 / 3;position:static;display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 32px;align-items:start}
+  .profile .photo{grid-row:1 / span 3}
+  .app[data-view="skills"] .profile{grid-column:1 / 3;grid-row:1}
+  .app[data-view="skills"] .entries{grid-column:1 / 3;grid-row:2}
+  .app[data-view="skills"] .stage{grid-column:1 / 3;grid-row:3}
+  .profile .status{margin-top:0;justify-self:start}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+}
+@media (max-width:760px){
+  .page{padding:0 20px 40px}
+  .std-toggle{right:20px}
+  .tagline{font-size:18px}
+  .links a,.tab{font-size:15.5px}
+  .controls{gap:8px 28px}
+  .app{grid-template-columns:minmax(0,1fr)}
+  .app .stage,.app:not([data-view="skills"]) .stage,.profile,
+  .app[data-view="skills"] .profile,.app[data-view="skills"] .entries,.app[data-view="skills"] .stage{grid-column:1 / -1}
+  .entries{justify-content:flex-start}
+  .profile{grid-template-columns:110px minmax(0,1fr);gap:0 18px}
+  .profile .photo{grid-row:1 / span 2}
+  .facts{grid-column:1 / -1;grid-template-columns:1fr}
+  .stage{overflow-x:auto}
+  .std-intro{grid-template-columns:1fr}
+  .std .srow{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="std-toggle" id="stdToggle" href="#standard">Standard view</a>
+
+  <header class="top">
+    <h1 class="name" id="pName"></h1>
+    <p class="tagline" id="pTagline"></p>
+    <div class="bar">
+      <nav class="links" id="links" aria-label="Contact and profiles"></nav>
+      <div class="controls" id="controls">
+        <div class="tabgroup filters" id="filters" role="group" aria-label="Filter entries"></div>
+        <div class="tabgroup views" id="views" role="group" aria-label="Choose a view"></div>
+        <button class="reset" id="reset" type="button" title="Reset" aria-label="Reset filters and selection"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app" id="app" data-view="attention">
+    <aside class="profile" id="profile"></aside>
+    <section class="stage" id="stage" aria-live="polite">
+      <div class="view" id="view-map"></div>
+      <div class="view" id="view-attention"></div>
+      <div class="view" id="view-skills"></div>
+    </section>
+    <aside class="entries" id="entries" aria-label="Entries"></aside>
+  </main>
+
+  <main class="std" id="standard" hidden></main>
+
+  <footer>
+    <span id="foot"></span>
+    <a href="#standard" id="footToggle">Standard view</a>
+  </footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true"></aside>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<noscript><p style="max-width:700px;margin:40px auto;font-family:Georgia,serif;color:#ddd">This site needs JavaScript for its interactive views. You can still read my <a href="cv.pdf">CV</a> or find me on <a href="https://github.com/Gouti629">GitHub</a>.</p></noscript>
+
+<script>
+/* =====================================================================
+   CONTENT — edit everything about you here. Layout code is below.
+   ===================================================================== */
+const PROFILE = {
+  name: "Goutham Srirangam",
+  tagline: "Post-training LLMs from first principles",
+  photo: "assets/photo.jpg",
+  status: "Open to ML / AI engineering roles",       // set to "" to hide the pill
+  // First draft — rewrite freely. Plain text, one paragraph.
+  summary: "I'm an ML engineer working where learning algorithms meet real systems: reinforcement learning, LLM post-training, and the evaluation that keeps both honest. I spent three years shipping production ML at Tredence Analytics before an MS in Data Science at Indiana University. These days I run post-training experiments on Qwen3, build the data and eval tooling they depend on, and write up the theory as I go.",
+  facts: [
+    ["Now",     "GRPO vs. distillation on Qwen3-0.6B, 8×B300"],
+    ["Built",   "eval-anything, rl-data-prep"],
+    ["Studied", "MS Data Science, Indiana University · 3.89"],
+    ["Writes",  "<a href='https://theatomsofai.substack.com/' target='_blank' rel='noopener'>The Atoms of AI</a> on Substack"],
+  ],
+  links: [
+    { label: "GitHub",   url: "https://github.com/Gouti629",                      icon: "github" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/goutham-srirangam/",    icon: "linkedin" },
+    { label: "CV",       url: "cv.pdf",                                           icon: "cv" },
+    { label: "Substack", url: "https://theatomsofai.substack.com/",               icon: "book" },
+    { label: "Email",    url: "mailto:gouti3190@gmail.com",                       icon: "mail" },
+  ],
+};
+
+const DEFAULT_VIEW = "attention";   // map | attention | skills
+
+const GROUPS = {
+  experience: { label: "Experience", color: "var(--c-exp)",   hex: "#338ced" },
+  education:  { label: "Education",  color: "var(--c-exp)",   hex: "#338ced", hollow: true },
+  projects:   { label: "Projects",   color: "var(--c-proj)",  hex: "#e76624" },
+  writing:    { label: "Writing",    color: "var(--c-write)", hex: "#00a888" },
+};
+const FILTERS = [
+  { id: "all",        label: "All",        groups: ["experience", "education", "projects", "writing"] },
+  { id: "experience", label: "Experience", groups: ["experience", "education"] },
+  { id: "projects",   label: "Projects",   groups: ["projects"] },
+  { id: "writing",    label: "Writing",    groups: ["writing"] },
+];
+
+/* Skills view: top of the stack to the bottom. Entry tags that match a chip
+   light it up on hover. */
+const SKILL_LAYERS = [
+  { label: "Agents",              items: ["LangGraph", "LangChain", "Agentic RAG"] },
+  { label: "Inference",           items: ["vLLM", "Qwen3", "Whisper", "Kokoro"] },
+  { label: "RL & Post-training",  items: ["GRPO", "PPO", "RLVR", "Distillation"] },
+  { label: "Training",            items: ["PyTorch", "Hugging Face", "CUDA", "Gymnasium", "W&B"] },
+  { label: "Data",                items: ["PySpark", "Airflow", "XGBoost", "scikit-learn", "NumPy"] },
+  { label: "Languages",           items: ["Python", "C++", "SQL"] },
+  { label: "Cloud & Infra",       items: ["GCP", "AWS", "Linux", "Git"], dark: true },
+];
+
+/* Entries. Dates: "YYYY-MM" (or "YYYY-MM-DD" for writing); end: "present" for ongoing.
+   mono = text badge; add  logo: "assets/logos/x.png"  to use an image instead. */
+const SUBSTACK = "https://theatomsofai.substack.com/p/";
+const GH = "https://github.com/Gouti629/";
+const ENTRIES = [
+  // ---------------- Experience
+  { id: "tredence-mle", group: "experience", org: "tredence", mono: "T",
+    name: "Tredence · ML Engineer", short: "Tredence · MLE",
+    title: "ML Engineer", sub: "Tredence Analytics · Bangalore, India",
+    start: "2023-07", end: "2024-06",
+    bullets: [
+      "Built a model-monitoring framework POC on GCP that triggers automated retraining when performance metrics drop, keeping accuracy above 75%.",
+      "Tuned propensity-model thresholds for a reduced-returns model, improving targeting efficiency and cutting spend by 30%.",
+      "Built a pipeline that reports on and deletes inactive cloud resources, saving about $3,000 a month.",
+    ],
+    tags: ["GCP", "MLOps", "Model Monitoring", "Propensity Modeling", "Python"] },
+  { id: "tredence-da", group: "experience", org: "tredence", mono: "T",
+    name: "Tredence · Data Analyst", short: "Tredence · Analyst",
+    title: "Data Analyst", sub: "Tredence Analytics · Bangalore, India",
+    start: "2021-07", end: "2023-06",
+    bullets: [
+      "Designed an automated insight-generation POC orchestrated on Apache Airflow, later scaled and deployed for 5 teams.",
+      "Built an item-to-item similarity model (TF-IDF + cosine similarity) feeding demand forecasting, cutting runtime by 70%.",
+      "Improved a recommendation engine with Alternating Least Squares in PySpark, increasing product penetration.",
+      "Raised the causal-analysis model's recall from 65% to 83% by moving it to XGBoost.",
+    ],
+    tags: ["Airflow", "PySpark", "XGBoost", "Recommender Systems", "TF-IDF", "Python"] },
+
+  // ---------------- Education
+  { id: "iu", group: "education", org: "iu", mono: "IU",
+    name: "Indiana University", short: "Indiana University",
+    title: "MS in Data Science", sub: "Indiana University Bloomington · GPA 3.89 / 4.0",
+    start: "2024-08", end: "2026-05",
+    bullets: [
+      "Coursework: Statistics, Algorithms, Machine Learning, Reinforcement Learning.",
+      "The PPO and CLIP projects were done here.",
+    ],
+    tags: ["Reinforcement Learning", "Machine Learning", "Statistics"] },
+  { id: "nit", group: "education", org: "nit", mono: "NIT",
+    name: "NIT Tiruchirappalli", short: "NIT Trichy",
+    title: "B.E. in Civil Engineering", sub: "National Institute of Technology, Tiruchirappalli · CGPA 8.09 / 10",
+    start: "2017-09", end: "2021-05",
+    bullets: [],
+    tags: ["Civil Engineering"] },
+
+  // ---------------- Projects
+  { id: "post-training", group: "projects",
+    name: "Post-Training Experiments", short: "Post-training runs",
+    title: "Post-Training LLM Experiments", sub: "RLVR, distillation and sequencing on Qwen3-0.6B",
+    start: "2026-09", end: "present",
+    bullets: [
+      "Eight parallel post-training runs on Qwen3-0.6B across 8×B300 GPUs, comparing RLVR via GRPO, teacher distillation (Qwen3-8B → 0.6B) and on-policy self-distillation (STaR-style) on GSM8K, MATH and MBPP.",
+      "Ablating squared KL against cross-entropy as the distillation loss, using squared KL's adaptive gradient scaling to stabilize training on weaker base models.",
+      "Testing whether order matters: GRPO → OPSD versus OPSD → GRPO, to measure how reinforcement and distillation interact when composed.",
+    ],
+    tags: ["GRPO", "RLVR", "Distillation", "Qwen3", "Post-training", "Evaluation"],
+    links: [] },
+  { id: "eval-anything", group: "projects",
+    name: "eval-anything", short: "eval-anything",
+    title: "eval-anything", sub: "Config-driven LLM evaluation harness",
+    start: "2026-10", end: "present",
+    bullets: [
+      "Open-source, pip-installable harness that scores any model checkpoint against configurable benchmark suites with a single command. It scores every run in my post-training experiments.",
+      "Benchmark definitions are decoupled from evaluation logic, so new tasks drop in through config rather than code. Ships with GSM8K, MATH, MBPP, HumanEval, LiveCodeBench, MMLU and ARC.",
+      "vLLM or Hugging Face backends, resumable runs, sandboxed code execution, multi-GPU tensor parallelism, and a Python API with W&B logging for use inside training loops.",
+    ],
+    tags: ["Evaluation", "vLLM", "Hugging Face", "W&B", "Python"],
+    links: [{ label: "GitHub", url: GH + "eval-anything", icon: "github" }] },
+  { id: "rl-data-prep", group: "projects",
+    name: "rl-data-prep", short: "rl-data-prep",
+    title: "rl-data-prep", sub: "Pass-rate filtering for RL and distillation data",
+    start: "2026-10", end: "present",          // TODO: confirm dates
+    bullets: [
+      "Filters evaluation datasets by model pass rate to build training sets for post-training.",
+      "RLVR mode keeps prompts whose pass rate falls inside a window (e.g. 0.1–0.9); distillation mode keeps prompts the teacher solves and the student doesn't.",
+      "Built on eval-anything for loading, generation and scoring, with vLLM or Hugging Face backends. Tests mock generation and scoring, so they run without a GPU.",
+    ],
+    tags: ["RLVR", "Distillation", "Data Curation", "vLLM", "Hugging Face", "Python"],
+    links: [{ label: "GitHub", url: GH + "rl-data-prep", icon: "github" }] },
+  { id: "parameter-golf", group: "projects",
+    name: "Parameter Golf", short: "Parameter Golf",
+    title: "Parameter Golf", sub: "LLM pre-training under a 16 MB artifact limit",
+    start: "2026-03", end: "2026-05",
+    bullets: [
+      "Forked OpenAI's GPT pre-training pipeline and modified it to train within a 16 MB artifact limit on the FineWeb corpus, scored by tokenizer-agnostic bits-per-byte (BPB).",
+      "Ran controlled single-variable ablations against the sp1024 baseline (weight-tied embeddings; Multi-head Latent Attention vs. Grouped Query Attention), measuring validation loss, training stability and throughput.",
+    ],
+    tags: ["Pre-training", "PyTorch", "MLA", "GQA", "Ablations", "Python"],
+    links: [{ label: "GitHub", url: GH + "parameter-golf", icon: "github" }] },
+  { id: "speech-to-speech", group: "projects",
+    name: "Agentic Speech-to-Speech", short: "Speech-to-Speech",
+    title: "Agentic Speech-to-Speech Assistant", sub: "AWS-native, real-time voice assistant",
+    start: "2025-11", end: "2026-01",
+    bullets: [
+      "Integrated LangGraph agentic workflows into an open-source speech-to-speech stack, giving a real-time voice assistant autonomous reasoning, tool calling and reactive behavior.",
+      "Optimized the Whisper → Qwen3 → Kokoro pipeline and added multi-threaded execution and agentic RAG, cutting latency by 35%.",
+    ],
+    tags: ["LangGraph", "Agentic RAG", "Whisper", "Qwen3", "Kokoro", "AWS", "Python"],
+    links: [{ label: "GitHub", url: GH + "speech-to-speech", icon: "github" }] },
+  { id: "ppo", group: "projects", org: "iu",
+    name: "PPO for All Action Spaces", short: "PPO from scratch",
+    title: "Deep RL: PPO for All Action Spaces", sub: "Indiana University Bloomington",
+    start: "2025-01", end: "2026-05",
+    bullets: [
+      "Unified PPO implementation from scratch in PyTorch for discrete (LunarLander) and continuous (MuJoCo Swimmer) action spaces: clipped surrogate objective (ε = 0.2), GAE, advantage normalization, entropy-coefficient annealing and gradient clipping.",
+      "Swept rollout horizon, PPO epochs and mini-batch size; found a non-monotonic epoch–reward relationship on LunarLander and evidence that continuous control favors longer horizons (3072 vs. 2048 steps).",
+      "Built an evaluation loop that checkpoints and scores the policy every 5% of training, so learning curves compare directly across configurations.",
+    ],
+    tags: ["PPO", "Reinforcement Learning", "PyTorch", "Gymnasium", "MuJoCo", "Ablations", "Python"],
+    links: [{ label: "GitHub", url: GH + "ppo", icon: "github" }] },
+  { id: "clip", group: "projects", org: "iu",
+    name: "CLIP Image-Text Embeddings", short: "CLIP study",
+    title: "Image-Text Embedding and Visualization with CLIP", sub: "Indiana University Bloomington",
+    start: "2024-09", end: "2024-12",
+    bullets: [
+      "Fine-tuned CLIP ViT-B/32 (151M parameters, Hugging Face Transformers) to classify images across five conditions (blurred, features, geons, realistic, silhouettes) spanning eight object categories.",
+      "Benchmarked against human baselines and visualized embeddings with t-SNE; semantic clustering patterns tracked the model's performance gap on abstract geon images.",
+    ],
+    tags: ["CLIP", "Hugging Face", "Computer Vision", "t-SNE", "Python"],
+    links: [] },
+
+  // ---------------- Writing (The Atoms of AI)
+  { id: "w-grpo", group: "writing", org: "atoms",
+    name: "Group Relative Policy Optimization", short: "GRPO · Pt 5",
+    title: "Group Relative Policy Optimization", sub: "Post-Training LLMs from First Principles · Part 5",
+    start: "2026-11-23",
+    bullets: ["How GRPO drops PPO's learned value model and baselines each response against a group sampled for the same prompt, and where that approach falls short."],
+    tags: ["GRPO", "PPO", "Post-training", "Reinforcement Learning"],
+    links: [{ label: "Read on Substack", url: SUBSTACK + "group-relative-policy-optimization", icon: "book" }] },
+  { id: "w-ppo", group: "writing", org: "atoms",
+    name: "PPO: The Algorithm Behind ChatGPT", short: "PPO · Pt 4",
+    title: "PPO: The Algorithm Behind ChatGPT", sub: "Post-Training LLMs from First Principles · Part 4",
+    start: "2026-11-17",
+    bullets: ["PPO as the practical successor to TRPO: a clipped objective in place of second-order constrained optimization, and how it's used to post-train LLMs."],
+    tags: ["PPO", "TRPO", "Post-training", "Reinforcement Learning"],
+    links: [{ label: "Read on Substack", url: SUBSTACK + "ppo-the-algorithm-behind-chatgpt", icon: "book" }] },
+  { id: "w-ac", group: "writing", org: "atoms",
+    name: "Actor-Critic & Trust Regions", short: "Actor-Critic · Pt 3",
+    title: "Actor-Critic & Trust Regions", sub: "Post-Training LLMs from First Principles · Part 3",
+    start: "2026-11-12",
+    bullets: ["Learned value functions and Generalized Advantage Estimation let the policy update without waiting for episodes to end; TRPO then bounds each step with a KL-divergence constraint."],
+    tags: ["Actor-Critic", "GAE", "TRPO", "Reinforcement Learning"],
+    links: [{ label: "Read on Substack", url: SUBSTACK + "actor-critic-and-trust-regions", icon: "book" }] },
+  { id: "w-pg", group: "writing", org: "atoms",
+    name: "Policy Gradient Algorithms", short: "Policy Gradient · Pt 2",
+    title: "Policy Gradient Algorithms", sub: "Post-Training LLMs from First Principles · Part 2",
+    start: "2026-11-09",
+    bullets: ["The policy gradient theorem, REINFORCE and baselines, and why optimizing the policy directly gets around the limits of value-based methods."],
+    tags: ["Policy Gradient", "REINFORCE", "Reinforcement Learning"],
+    links: [{ label: "Read on Substack", url: SUBSTACK + "policy-gradient-algorithms", icon: "book" }] },
+  { id: "w-scaling", group: "writing", org: "atoms",
+    name: "The Evolution of Neural Scaling Laws", short: "Scaling Laws",
+    title: "The Evolution of Neural Scaling Laws", sub: "From abstract loss curves to deployment-aware scale",
+    start: "2026-01-06",
+    bullets: ["How the empirical rules linking parameters, data and compute to performance moved from OpenAI's early findings to accounting for undertrained models, inference cost and post-training."],
+    tags: ["Scaling Laws", "Pre-training", "LLMs"],
+    links: [{ label: "Read on Substack", url: SUBSTACK + "the-evolution-of-neural-scaling-laws", icon: "book" }] },
+  { id: "w-halluc", group: "writing", org: "atoms",
+    name: "Hallucinations Are Inevitable", short: "Hallucinations",
+    title: "Hallucinations Are Inevitable in Language Models", sub: "Probability, training objectives, and the cost of never saying “I don't know”",
+    start: "2025-12-14",
+    bullets: ["Next-token training, and benchmarks that reward guessing over abstaining, make hallucination a built-in outcome, so part of the fix is changing incentives rather than only improving data."],
+    tags: ["Hallucination", "Evaluation", "LLMs"],
+    links: [{ label: "Read on Substack", url: SUBSTACK + "why-language-models-hallucinate", icon: "book" }] },
+];
+
+/* Broader themes that let related-but-not-identical tags count toward similarity
+   (used by the Attention and Map views). */
+const THEMES = {
+  rl:       ["GRPO", "RLVR", "PPO", "TRPO", "Actor-Critic", "GAE", "Policy Gradient", "REINFORCE", "Reinforcement Learning", "Gymnasium", "MuJoCo"],
+  post:     ["GRPO", "RLVR", "Distillation", "Post-training", "PPO", "Data Curation"],
+  llm:      ["Qwen3", "vLLM", "Pre-training", "Scaling Laws", "Hallucination", "LLMs", "MLA", "GQA", "Post-training", "Distillation", "LangGraph", "Agentic RAG"],
+  eval:     ["Evaluation", "Ablations", "W&B", "Model Monitoring", "Data Curation"],
+  classic:  ["Airflow", "PySpark", "XGBoost", "Recommender Systems", "TF-IDF", "Propensity Modeling", "Statistics", "Machine Learning"],
+  infra:    ["GCP", "AWS", "MLOps", "vLLM", "Model Monitoring"],
+  agents:   ["LangGraph", "Agentic RAG", "Whisper", "Kokoro"],
+  vision:   ["CLIP", "Computer Vision", "t-SNE"],
+  academic: ["Statistics", "Machine Learning", "Reinforcement Learning", "Civil Engineering"],
+};
+const IGNORE_FOR_SIMILARITY = new Set(["Python"]);
+
+/* =====================================================================
+   CODE
+   ===================================================================== */
+const ICON = {
+  github: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>',
+  linkedin: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x=".5" y=".5" width="15" height="15" rx="2" fill="currentColor"/><path fill="#1c1c1d" d="M3.5 6.2h1.95v6.3H3.5zM4.48 3.2a1.13 1.13 0 1 1 0 2.26 1.13 1.13 0 0 1 0-2.26zM6.7 6.2h1.85v.86h.03c.26-.49.89-1 1.83-1 1.96 0 2.32 1.29 2.32 2.96v3.48h-1.94V9.42c0-.74-.01-1.69-1.03-1.69-1.03 0-1.19.8-1.19 1.63v3.14H6.7z"/></svg>',
+  cv: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.5 1h6l3.5 3.5V14a1 1 0 0 1-1 1h-8.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm5.5 1v3h3z"/><path fill="#1c1c1d" d="M5 8h6v1H5zm0 2.2h6v1H5zm0 2.2h4v1H5z"/></svg>',
+  book: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.6C6.6 2.6 4.6 2.2 1.8 2.3v10.2c2.8-.1 4.8.3 6.2 1.3 1.4-1 3.4-1.4 6.2-1.3V2.3C11.4 2.2 9.4 2.6 8 3.6zM8 3.6v10.2"/></svg>',
+  mail: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="1.7" y="3.3" width="12.6" height="9.4" rx="1.2"/><path d="m2.2 4 5.8 4.6L13.8 4"/></svg>',
+  code: '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 5 3 9l3.5 4M11.5 5 15 9l-3.5 4"/></svg>',
+  doc: '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5h5.5l3 3v10H5z"/><path d="M7.3 8.6h4M7.3 11h4M7.3 13.3h2.4"/></svg>',
+  reset: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.8-6.3"/><path d="M3.5 3.8v4.7h4.7"/></svg>',
+  close: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+};
+const VIEWS = [
+  { id: "map", label: "Map" },
+  { id: "attention", label: "Attention" },
+  { id: "skills", label: "Skills" },
+];
+
+/* ---------- tiny DOM helpers ---------- */
+const $ = (q, r = document) => r.querySelector(q);
+const SVGNS = "http://www.w3.org/2000/svg";
+function setAttrs(n, a) {
+  for (const [k, v] of Object.entries(a || {})) {
+    if (v == null || v === false) continue;
+    if (k === "text") n.textContent = v;
+    else if (k === "html") n.innerHTML = v;
+    else if (k.startsWith("on") && typeof v === "function") n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+}
+function add(n, kids) { for (const k of kids.flat(Infinity)) { if (k == null || k === false) continue; n.append(k.nodeType ? k : document.createTextNode(k)); } }
+function h(tag, attrs, ...kids) { const n = document.createElement(tag); setAttrs(n, attrs); add(n, kids); return n; }
+function s(tag, attrs, ...kids) { const n = document.createElementNS(SVGNS, tag); setAttrs(n, attrs); add(n, kids); return n; }
+const ctx2d = document.createElement("canvas").getContext("2d");
+const SERIF = "'Source Serif 4','Source Serif Pro',Georgia,serif";
+function textW(t, px, weight = 400) { ctx2d.font = `${weight} ${px}px ${SERIF}`; return ctx2d.measureText(t).width; }
+function onActivate(n, fn) { n.addEventListener("click", fn); n.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(e); } }); }
+
+/* ---------- dates ---------- */
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const TODAY = new Date();
+function fmt(d) {
+  if (d === "present") return "Present";
+  const [y, m, dd] = d.split("-").map(Number);
+  return dd ? `${MONTHS[m - 1]} ${dd}, ${y}` : `${MONTHS[m - 1]} ${y}`;
+}
+const when = e => e.end ? `${fmt(e.start)} – ${fmt(e.end)}` : fmt(e.start);
+
+/* ---------- similarity + attention ---------- */
+const themeOf = {};
+for (const [t, list] of Object.entries(THEMES)) for (const tag of list) (themeOf[tag] ||= []).push(t);
+function jaccard(a, b) { const A = new Set(a), B = new Set(b); let i = 0; for (const x of A) if (B.has(x)) i++; const u = A.size + B.size - i; return u ? i / u : 0; }
+const simTags = e => e.tags.filter(t => !IGNORE_FOR_SIMILARITY.has(t));
+const themes = e => [...new Set(e.tags.flatMap(t => themeOf[t] || []))];
+function sim(a, b) {
+  if (a === b) return 1;
+  let v = 0.6 * jaccard(simTags(a), simTags(b)) + 0.4 * jaccard(themes(a), themes(b));
+  if (a.org && a.org === b.org) v += 0.2;
+  return Math.min(v, 0.95);
+}
+const shared = (a, b) => a.tags.filter(t => b.tags.includes(t) && !IGNORE_FOR_SIMILARITY.has(t));
+const TAU = 0.3;
+function attention(E) {
+  const S = E.map(a => E.map(b => sim(a, b)));
+  const A = S.map(row => { const ex = row.map(v => Math.exp((v - 1) / TAU)); const z = ex.reduce((p, q) => p + q, 0); return ex.map(v => v / z); });
+  return { S, A };
+}
+// sequential blue ramp, near-surface -> light (dark mode: magnitude reads as lightness)
+const RAMP = [[0, "#262b36"], [0.22, "#2b3650"], [0.42, "#31497a"], [0.62, "#3f6fbf"], [0.8, "#6aabf1"], [1, "#b6d5f8"]];
+function hex2rgb(x) { const n = parseInt(x.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
+function ramp(t) {
+  t = Math.max(0, Math.min(1, t));
+  for (let i = 1; i < RAMP.length; i++) if (t <= RAMP[i][0]) {
+    const [t0, c0] = RAMP[i - 1], [t1, c1] = RAMP[i], k = (t - t0) / (t1 - t0);
+    const a = hex2rgb(c0), b = hex2rgb(c1);
+    return `rgb(${a.map((v, j) => Math.round(v + (b[j] - v) * k)).join(",")})`;
+  }
+  return RAMP[RAMP.length - 1][1];
+}
+
+/* ---------- state ---------- */
+const state = { view: DEFAULT_VIEW, filter: "all", pinnedTag: null };
+const visible = () => { const g = FILTERS.find(f => f.id === state.filter).groups; return ENTRIES.filter(e => g.includes(e.group)); };
+const byId = Object.fromEntries(ENTRIES.map(e => [e.id, e]));
+
+/* ---------- tooltip ---------- */
+const tip = $("#tip");
+function showTip(html, ev) {
+  tip.innerHTML = html; tip.classList.add("show");
+  const pad = 14, r = tip.getBoundingClientRect();
+  let x = ev.clientX + pad, y = ev.clientY + pad;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - pad;
+  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - pad;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+const hideTip = () => tip.classList.remove("show");
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* ---------- badges ---------- */
+function badge(e) {
+  if (e.logo) return h("img", { class: "badge", src: e.logo, alt: "", width: 22, height: 22 });
+  if (e.group === "projects") return h("span", { class: "badge", html: ICON.code });
+  if (e.group === "writing") return h("span", { class: "badge", html: ICON.doc });
+  return h("span", { class: "badge", "aria-hidden": "true", text: e.mono });
+}
+function svgBadge(e, x, y) {
+  const g = s("g", { transform: `translate(${x},${y})`, "aria-hidden": "true" },
+    s("rect", { x: 0.5, y: 0.5, width: 19, height: 19, rx: 3.5, fill: "none", stroke: "#4a4d55" }));
+  if (e.logo) { g.append(s("image", { href: e.logo, x: 1, y: 1, width: 18, height: 18 })); return g; }
+  if (e.group === "projects" || e.group === "writing") {
+    const d = e.group === "projects" ? "M7.2 6 4.2 10l3 4M12.8 6l3 4-3 4" : "M6 4h5l3 3v9H6zM8 10h4M8 12.4h4";
+    g.append(s("path", { d, fill: "none", stroke: "#c8c5bf", "stroke-width": 1.3, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+  } else {
+    g.append(s("text", { x: 10, y: 13.4, "text-anchor": "middle", style: "font:700 8.5px Inter,system-ui,sans-serif;fill:#c8c5bf;letter-spacing:.02em", text: e.mono }));
+  }
+  return g;
+}
+
+/* =====================================================================
+   VIEW: ATTENTION
+   ===================================================================== */
+function renderAttention() {
+  const root = $("#view-attention"); root.innerHTML = "";
+  const E = visible(); if (!E.length) return root.append(h("p", { class: "empty", text: "Nothing here yet." }));
+  const { S, A } = attention(E);
+  const CELL = 24, GGAP = 14, LH = 25, ROWPX = 15, COLPX = 13;
+
+  const offs = []; let acc = 0;
+  E.forEach((e, i) => { if (i && E[i - 1].group !== e.group) acc += GGAP; offs.push(acc); acc += CELL; });
+  const gridSize = acc;
+  const labelW = Math.ceil(Math.max(...E.map(e => textW(e.name, ROWPX)))) + 44;
+
+  // staggered column labels: each goes on the lowest row where it doesn't collide with
+  // another label; leader lines pass behind labels (text has a background-colored halo)
+  const placed = [];
+  for (let i = 0; i < E.length; i++) {
+    const cx = labelW + offs[i] + CELL / 2, w = textW(E[i].short, COLPX);
+    const iv = [cx - w / 2 - 7, cx + w / 2 + 7];
+    let L = 0;
+    while (placed.some(p => p.L === L && !(iv[1] < p.iv[0] || iv[0] > p.iv[1]))) L++;
+    placed.push({ i, L, cx, iv });
+  }
+  const levels = Math.max(...placed.map(p => p.L)) + 1;
+  const topH = levels * LH + 16;
+  const minX = Math.min(0, ...placed.map(p => p.iv[0]));
+  const maxX = Math.max(labelW + gridSize, ...placed.map(p => p.iv[1]));
+  const W = Math.ceil(maxX - minX) + 2, H = topH + gridSize + 4;
+
+  const svg = s("svg", { class: "attn", width: W, height: H, viewBox: `${minX} 0 ${W} ${H}`, role: "img",
+    "aria-label": "Attention map: how strongly each entry relates to every other entry, based on shared skills and themes." });
+
+  // column labels: all leader lines first, then all text on top
+  const lineG = s("g", { class: "clabel" }), textG = s("g");
+  const colLabels = [];
+  for (const p of placed) {
+    const e = E[p.i], y = topH - 12 - p.L * LH;
+    const line = s("line", { x1: p.cx, x2: p.cx, y1: y + 5, y2: topH - 3 });
+    const g = s("g", { class: "clabel", tabindex: 0, role: "button", "aria-label": `Open ${e.title}` },
+      s("text", { x: p.cx, y, "text-anchor": "middle", text: e.short }));
+    onActivate(g, () => openDrawer(e.id));
+    lineG.append(line); textG.append(g);
+    colLabels[p.i] = { classList: { toggle: (c, on) => { g.classList.toggle(c, on); line.classList.toggle(c, on); }, remove: c => { g.classList.remove(c); line.classList.remove(c); } } };
+  }
+  svg.append(lineG, textG);
+  // rows
+  const rowLabels = [];
+  E.forEach((e, i) => {
+    const y = topH + offs[i];
+    const g = s("g", { class: "rlabel", tabindex: 0, role: "button", "aria-label": `Open ${e.title}` },
+      s("text", { x: labelW - 36, y: y + CELL / 2 + 5, "text-anchor": "end", text: e.name }),
+      svgBadge(e, labelW - 30, y + 2));
+    onActivate(g, () => openDrawer(e.id));
+    rowLabels.push(g); svg.append(g);
+  });
+  // cells
+  const cells = s("g");
+  E.forEach((a, i) => {
+    const rowMax = Math.max(...A[i]);
+    E.forEach((b, j) => {
+      const t = Math.sqrt(A[i][j] / rowMax);
+      cells.append(s("rect", { class: "cell", x: labelW + offs[j] + 1, y: topH + offs[i] + 1, width: CELL - 2, height: CELL - 2, rx: 2,
+        fill: ramp(t), "data-i": i, "data-j": j }));
+    });
+  });
+  svg.append(cells);
+  const ring = s("rect", { width: CELL, height: CELL, rx: 3, fill: "none", stroke: "#fff", "stroke-width": 1.5, visibility: "hidden", "pointer-events": "none" });
+  svg.append(ring);
+
+  // readout
+  const readout = h("div", { class: "readout" });
+  const rampCss = `linear-gradient(90deg, ${RAMP.map(([t, c]) => `${c} ${t * 100}%`).join(",")})`;
+  function idle() {
+    readout.innerHTML = "";
+    add(readout, [
+      h("h4", { text: "How to read this" }),
+      h("p", { style: "margin:0", text: "Each row is a query attending over every entry. Brightness is a softmax over shared skills and themes, so each row sums to 1. Hover a cell to see what two entries share; click a name to open it." }),
+      h("div", { class: "ramp" }, "low", h("span", { class: "bar", style: `background:${rampCss}` }), "high"),
+    ]);
+  }
+  idle();
+
+  let cur = null;
+  svg.addEventListener("mousemove", ev => {
+    const c = ev.target.closest(".cell");
+    if (!c) { if (cur) clear(); return; }
+    const i = +c.dataset.i, j = +c.dataset.j;
+    if (cur && cur[0] === i && cur[1] === j) return;
+    cur = [i, j];
+    svg.classList.add("focus");
+    rowLabels.forEach((g, k) => g.classList.toggle("on", k === i));
+    colLabels.forEach((g, k) => g.classList.toggle("on", k === j));
+    ring.setAttribute("x", labelW + offs[j]); ring.setAttribute("y", topH + offs[i]); ring.setAttribute("visibility", "visible");
+    const a = E[i], b = E[j], sh = i === j ? [] : shared(a, b);
+    readout.innerHTML = "";
+    add(readout, [
+      h("h4", { text: i === j ? "Self-attention" : "Query → key" }),
+      h("div", { class: "q", text: a.name }),
+      i === j ? null : [h("div", { class: "arrow", text: "attends to" }), h("div", { class: "q", text: b.name })],
+      h("div", { class: "w", text: A[i][j].toFixed(2) }),
+      h("div", { style: "font-size:12px;color:var(--muted)", text: `attention weight · similarity ${S[i][j].toFixed(2)}` }),
+      sh.length ? h("div", { class: "chips" }, sh.map(t => h("span", { class: "t", text: t }))) :
+        h("p", { style: "margin:12px 0 0;color:var(--muted)", text: i === j ? "Every entry attends to itself most." : "No skills in common; any weight comes from broader themes." }),
+    ]);
+  });
+  function clear() {
+    cur = null; svg.classList.remove("focus");
+    rowLabels.forEach(g => g.classList.remove("on")); colLabels.forEach(g => g.classList.remove("on"));
+    ring.setAttribute("visibility", "hidden"); idle();
+  }
+  svg.addEventListener("mouseleave", clear);
+  svg.addEventListener("click", ev => { const c = ev.target.closest(".cell"); if (c) openDrawer(E[+c.dataset.j].id); });
+
+  root.append(h("div", { class: "attn-wrap" }, svg, readout));
+}
+
+/* =====================================================================
+   VIEW: MAP (force layout of entries, edges = similarity)
+   ===================================================================== */
+function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function renderMap() {
+  const root = $("#view-map"); root.innerHTML = "";
+  const E = visible(); if (!E.length) return;
+  const W = Math.max(640, root.clientWidth || $("#stage").clientWidth || 900);
+  const H = Math.round(Math.max(440, Math.min(600, W * 0.6)));
+  // Each group has a home region; similarity springs pull related entries across groups.
+  const ANCHOR = { projects: [-0.55, -0.15], writing: [0.6, -0.1], experience: [-0.1, 0.85], education: [0.45, 0.9] };
+  const rnd = mulberry32(11), R = 260;
+  const nodes = E.map(e => { const [ax, ay] = ANCHOR[e.group]; return { e, x: ax * R + (rnd() - 0.5) * 80, y: ay * R * 0.6 + (rnd() - 0.5) * 60, vx: 0, vy: 0 }; });
+  // keep each node's 3 strongest links (and anything very strong) so the picture stays legible
+  const all = [];
+  for (let i = 0; i < E.length; i++) for (let j = i + 1; j < E.length; j++) { const v = sim(E[i], E[j]); if (v >= 0.12) all.push({ i, j, v }); }
+  const keep = new Set();
+  nodes.forEach((_, i) => all.filter(l => l.i === i || l.j === i).sort((a, b) => b.v - a.v).slice(0, 3).forEach(l => keep.add(l)));
+  all.forEach(l => { if (l.v >= 0.4) keep.add(l); });
+  const links = [...keep].map(l => ({ a: nodes[l.i], b: nodes[l.j], v: l.v }));
+  for (let it = 0; it < 700; it++) {
+    const k = 1 - it / 700;
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const p = nodes[i], q = nodes[j]; let dx = p.x - q.x, dy = p.y - q.y; const d2 = Math.max(dx * dx + dy * dy, 30), f = 2600 / d2 * k, d = Math.sqrt(d2);
+      dx /= d; dy /= d; p.vx += dx * f; p.vy += dy * f; q.vx -= dx * f; q.vy -= dy * f;
+    }
+    for (const l of links) {
+      let dx = l.b.x - l.a.x, dy = l.b.y - l.a.y; const d = Math.sqrt(dx * dx + dy * dy) || 1, target = 50 + 120 * (1 - l.v), f = (d - target) * 0.035 * l.v * k;
+      dx /= d; dy /= d; l.a.vx += dx * f; l.a.vy += dy * f; l.b.vx -= dx * f; l.b.vy -= dy * f;
+    }
+    for (const n of nodes) {
+      const [ax, ay] = ANCHOR[n.e.group];
+      n.vx += (ax * R - n.x) * 0.012 * k; n.vy += (ay * R * 0.6 - n.y) * 0.02 * k;
+      n.vx *= 0.6; n.vy *= 0.6; n.x += n.vx; n.y += n.vy;
+    }
+  }
+  // fit into the canvas, leaving room for labels
+  const LBL = 14;
+  nodes.forEach(n => { n.w = textW(n.e.name, LBL); });
+  const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const padX = 150, padT = 34, padB = 34;
+  // uniform scale so distances keep their meaning (no stretching a small cluster to fill)
+  const sc = Math.min((W - 2 * padX) / Math.max(x1 - x0, 1), (H - padT - padB) / Math.max(y1 - y0, 1), 2.2);
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  nodes.forEach(n => { n.X = W / 2 + (n.x - cx) * sc; n.Y = (padT + H - padB) / 2 + (n.y - cy) * sc; });
+  // label placement: try right / left / above / below; pick the spot that overlaps least
+  const placedBoxes = [], nodeBoxes = nodes.map(n => [n.X - 9, n.Y - 9, n.X + 9, n.Y + 9]);
+  const ov = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  const deg = new Map(nodes.map(n => [n, 0])); links.forEach(l => { deg.set(l.a, deg.get(l.a) + 1); deg.set(l.b, deg.get(l.b) + 1); });
+  [...nodes].sort((a, b) => deg.get(b) - deg.get(a)).forEach(n => {
+    const cands = [
+      { anchor: "start", tx: n.X + 12, ty: n.Y + 5, box: [n.X + 11, n.Y - 9, n.X + 13 + n.w, n.Y + 8] },
+      { anchor: "end",   tx: n.X - 12, ty: n.Y + 5, box: [n.X - 13 - n.w, n.Y - 9, n.X - 11, n.Y + 8] },
+      { anchor: "middle", tx: n.X, ty: n.Y - 14, box: [n.X - n.w / 2 - 2, n.Y - 28, n.X + n.w / 2 + 2, n.Y - 10] },
+      { anchor: "middle", tx: n.X, ty: n.Y + 25, box: [n.X - n.w / 2 - 2, n.Y + 11, n.X + n.w / 2 + 2, n.Y + 29] },
+    ];
+    let best = null, bestScore = Infinity;
+    cands.forEach((c, ci) => {
+      let sc = ci * 2;   // mild preference for right, then left
+      placedBoxes.forEach(b => sc += ov(c.box, b) * 3);
+      nodeBoxes.forEach(b => sc += ov(c.box, b) * 2);
+      if (c.box[0] < 0 || c.box[2] > W || c.box[1] < 0 || c.box[3] > H) sc += 5000;
+      if (sc < bestScore) { bestScore = sc; best = c; }
+    });
+    n.lab = best; placedBoxes.push(best.box);
+  });
+
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Map of entries; lines connect entries that share skills and themes." });
+  const edgeG = s("g"), nodeG = s("g");
+  const adj = new Map(nodes.map(n => [n, new Set([n])]));
+  links.forEach(l => {
+    l.el = s("line", { class: "edge", x1: l.a.X, y1: l.a.Y, x2: l.b.X, y2: l.b.Y, stroke: "#7b8aa6", "stroke-opacity": (0.12 + 0.7 * l.v).toFixed(2), "stroke-width": (0.8 + 2.2 * l.v).toFixed(2) });
+    edgeG.append(l.el); adj.get(l.a).add(l.b); adj.get(l.b).add(l.a);
+  });
+  nodes.forEach(n => {
+    const G = GROUPS[n.e.group];
+    const c = G.hollow
+      ? s("circle", { cx: n.X, cy: n.Y, r: 6.5, fill: "var(--bg)", stroke: G.hex, "stroke-width": 2.5 })
+      : s("circle", { cx: n.X, cy: n.Y, r: 7, fill: G.hex, stroke: "var(--bg)", "stroke-width": 2 });
+    const t = s("text", { x: n.lab.tx, y: n.lab.ty, "text-anchor": n.lab.anchor, text: n.e.name });
+    n.el = s("g", { class: "node", tabindex: 0, role: "button", "aria-label": `Open ${n.e.title}` }, s("circle", { cx: n.X, cy: n.Y, r: 16, fill: "transparent" }), c, t);
+    n.el.addEventListener("mouseenter", ev => {
+      const nb = adj.get(n);
+      svg.parentNode.classList.add("focus");
+      nodes.forEach(m => m.el.classList.toggle("on", nb.has(m)));
+      links.forEach(l => l.el.classList.toggle("on", l.a === n || l.b === n));
+      showTip(`<b>${esc(n.e.title)}</b><br><span class="m">${esc(GROUPS[n.e.group].label)} · ${esc(when(n.e))}</span>`, ev);
+    });
+    n.el.addEventListener("mousemove", ev => showTip(tip.innerHTML, ev));
+    n.el.addEventListener("mouseleave", () => { svg.parentNode.classList.remove("focus"); hideTip(); });
+    onActivate(n.el, () => { hideTip(); openDrawer(n.e.id); });
+    nodeG.append(n.el);
+  });
+  svg.append(edgeG, nodeG);
+
+  const present = [...new Set(E.map(e => e.group))];
+  const legend = h("div", { class: "legend" }, present.map(g => h("span", {},
+    h("i", { style: GROUPS[g].hollow ? `background:transparent;box-shadow:inset 0 0 0 2px ${GROUPS[g].hex}` : `background:${GROUPS[g].hex}` }), GROUPS[g].label)));
+  root.append(legend, h("div", { class: "map" }, svg),
+    h("p", { class: "caption", text: "Entries pulled together by what they share. Thicker lines mean more skills and themes in common. Hover to see neighbors; click to open." }));
+}
+
+/* =====================================================================
+   VIEW: SKILLS (stack + entry list)
+   ===================================================================== */
+let stackEl = null, listEl = null;
+function renderSkills() {
+  const root = $("#view-skills"); root.innerHTML = "";
+  const E = visible(), used = new Set(E.flatMap(e => e.tags));
+  stackEl = h("div", { class: "stack", role: "group", "aria-label": "Skills, layered from agents down to infrastructure" });
+  SKILL_LAYERS.forEach((L, i) => {
+    if (i) stackEl.append(h("div", {}), h("div", { class: "uparrow", "aria-hidden": "true" }));
+    stackEl.append(h("div", { class: "layer-label", text: L.label }),
+      h("div", { class: "layer" + (L.dark ? " dark" : "") }, L.items.map(t => {
+        const c = h("button", { class: "chip" + (state.filter !== "all" && !used.has(t) ? " unused" : "") + (state.pinnedTag === t ? " pinned hot" : ""), type: "button", "data-tag": t, text: t, "aria-pressed": state.pinnedTag === t ? "true" : "false" });
+        c.addEventListener("mouseenter", () => focusTag(t));
+        c.addEventListener("mouseleave", () => focusTag(state.pinnedTag));
+        c.addEventListener("click", () => { state.pinnedTag = state.pinnedTag === t ? null : t; renderSkills(); renderEntries(); focusTag(state.pinnedTag); });
+        return c;
+      })));
+  });
+  root.append(stackEl, h("p", { class: "caption", text: "Hover a skill to see where I used it, or hover an entry to see its stack. Click a skill to pin it." }));
+}
+function renderEntries() {
+  const root = $("#entries"); root.innerHTML = "";
+  const E = visible(); listEl = root;
+  // topic columns across the top; experience and education share the first one
+  const COLS = [["experience", "education"], ["projects"], ["writing"]];
+  COLS.forEach(cols => {
+    const groups = cols.filter(g => E.some(e => e.group === g));
+    if (!groups.length) return;
+    root.append(h("div", { class: "ecol" }, groups.map(g =>
+      h("div", { class: "egroup" }, h("h3", { text: GROUPS[g].label }),
+      E.filter(e => e.group === g).map(e => {
+        const b = h("button", { class: "entry", type: "button", "data-id": e.id }, h("span", { text: e.name }), badge(e));
+        b.addEventListener("mouseenter", () => focusEntry(e));
+        b.addEventListener("mouseleave", () => state.pinnedTag ? focusTag(state.pinnedTag) : focusEntry(null));
+        b.addEventListener("click", () => openDrawer(e.id));
+        return b;
+      })))));
+  });
+}
+function focusTag(t) {
+  if (!stackEl || !listEl) return;
+  stackEl.classList.toggle("focus", !!t); listEl.classList.toggle("focus", !!t);
+  stackEl.querySelectorAll(".chip").forEach(c => c.classList.toggle("hot", c.dataset.tag === t));
+  listEl.querySelectorAll(".entry").forEach(b => b.classList.toggle("hot", !!t && byId[b.dataset.id].tags.includes(t)));
+}
+function focusEntry(e) {
+  if (!stackEl || !listEl) return;
+  stackEl.classList.toggle("focus", !!e); listEl.classList.toggle("focus", !!e);
+  stackEl.querySelectorAll(".chip").forEach(c => c.classList.toggle("hot", !!e && e.tags.includes(c.dataset.tag)));
+  listEl.querySelectorAll(".entry").forEach(b => b.classList.toggle("hot", !!e && b.dataset.id === e.id));
+}
+
+/* =====================================================================
+   DRAWER
+   ===================================================================== */
+const drawer = $("#drawer"), scrim = $("#scrim");
+let lastFocus = null;
+function openDrawer(id) {
+  const e = byId[id], G = GROUPS[e.group];
+  lastFocus = document.activeElement;
+  drawer.innerHTML = "";
+  const close = h("button", { class: "close", type: "button", "aria-label": "Close", html: ICON.close, onclick: closeDrawer });
+  add(drawer, [
+    close,
+    h("div", { class: "kicker" }, h("i", { style: G.hollow ? `box-shadow:inset 0 0 0 2px ${G.hex}` : `background:${G.hex}` }), e.group === "writing" ? "Writing · The Atoms of AI" : G.label),
+    h("h2", { id: "dTitle", text: e.title }),
+    e.sub ? h("p", { class: "sub", text: e.sub }) : null,
+    h("p", { class: "when", text: when(e) }),
+    e.bullets.length ? h("ul", {}, e.bullets.map(b => h("li", { text: b }))) : null,
+    h("div", { class: "chips" }, e.tags.map(t => h("span", { class: "t", text: t }))),
+    e.links && e.links.length ? h("div", { class: "dlinks" }, e.links.map(l =>
+      h("a", { href: l.url, target: "_blank", rel: "noopener" }, h("span", { html: ICON[l.icon] || "", style: "display:inline-flex" }), l.label, " ↗"))) : null,
+  ]);
+  drawer.classList.add("open"); scrim.classList.add("open"); drawer.setAttribute("aria-hidden", "false");
+  close.focus();
+}
+function closeDrawer() {
+  drawer.classList.remove("open"); scrim.classList.remove("open"); drawer.setAttribute("aria-hidden", "true");
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+scrim.addEventListener("click", closeDrawer);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && drawer.classList.contains("open")) closeDrawer(); });
+
+/* =====================================================================
+   STANDARD VIEW
+   ===================================================================== */
+function renderStandard() {
+  const root = $("#standard"); root.innerHTML = "";
+  root.append(h("div", { class: "std-intro" },
+    h("figure", { class: "photo" }, h("img", { src: PROFILE.photo, alt: `Photo of ${PROFILE.name}` })),
+    h("div", {}, h("p", { class: "summary", text: PROFILE.summary }),
+      PROFILE.status ? h("span", { class: "status" }, h("i"), PROFILE.status) : null)));
+  Object.entries(GROUPS).forEach(([g, G]) => {
+    const list = ENTRIES.filter(e => e.group === g); if (!list.length) return;
+    root.append(h("section", {}, h("h2", { text: G.label }), list.map(e => {
+      const link = e.links && e.links[0];
+      return h("article", {},
+        h("div", { class: "hd" }, h("h3", {}, link ? h("a", { href: link.url, target: "_blank", rel: "noopener", text: e.title + " ↗" }) : e.title), h("span", { class: "dt", text: when(e) })),
+        e.sub ? h("p", { class: "rl", text: e.sub }) : null,
+        e.bullets.length ? h("ul", {}, e.bullets.map(b => h("li", { text: b }))) : null,
+        h("div", { class: "chips" }, e.tags.filter(t => t !== "Python").map(t => h("span", { class: "t", text: t }))));
+    })));
+  });
+  root.append(h("section", {}, h("h2", { text: "Skills" }), SKILL_LAYERS.map(L =>
+    h("div", { class: "srow" }, h("b", { text: L.label }), h("span", { text: L.items.join(" · ") })))));
+}
+
+/* =====================================================================
+   CHROME: header, profile, tabs, routing
+   ===================================================================== */
+function renderChrome() {
+  $("#pName").textContent = PROFILE.name;
+  $("#pTagline").textContent = PROFILE.tagline;
+  $("#foot").textContent = `© ${TODAY.getFullYear()} ${PROFILE.name}`;
+  const links = $("#links"); links.innerHTML = "";
+  PROFILE.links.forEach(l => links.append(h("a", { href: l.url, target: l.url.startsWith("http") ? "_blank" : null, rel: "noopener" },
+    h("span", { html: ICON[l.icon], style: "display:inline-flex" }), l.label)));
+  $("#reset").innerHTML = ICON.reset;
+
+  const p = $("#profile"); p.innerHTML = "";
+  add(p, [
+    h("figure", { class: "photo" }, h("img", { src: PROFILE.photo, alt: `Photo of ${PROFILE.name}`, width: 800, height: 1000 })),
+    PROFILE.status ? h("span", { class: "status" }, h("i"), PROFILE.status) : null,
+    h("p", { class: "summary", text: PROFILE.summary }),
+    h("dl", { class: "facts" }, PROFILE.facts.map(([k, v]) => h("div", {}, h("dt", { text: k }), h("dd", { html: v })))),
+  ]);
+}
+function renderTabs() {
+  const f = $("#filters"); f.innerHTML = "";
+  FILTERS.forEach(x => f.append(h("button", { class: "tab", type: "button", "aria-pressed": String(state.filter === x.id), text: x.label,
+    onclick: () => { state.filter = x.id; state.pinnedTag = null; renderAll(); } })));
+  const v = $("#views"); v.innerHTML = "";
+  VIEWS.forEach(x => v.append(h("button", { class: "tab", type: "button", "aria-pressed": String(state.view === x.id), text: x.label,
+    onclick: () => { location.hash = x.id; } })));
+}
+const RENDER = { map: renderMap, attention: renderAttention, skills: () => { renderSkills(); renderEntries(); } };
+function renderAll() {
+  const std = state.view === "standard";
+  $("#app").hidden = std; $("#standard").hidden = !std; $("#controls").hidden = std;
+  const label = std ? "Interactive view" : "Standard view", target = std ? "#" + (state.lastView || DEFAULT_VIEW) : "#standard";
+  for (const a of [$("#stdToggle"), $("#footToggle")]) { a.textContent = label; a.setAttribute("href", target); }
+  if (std) { renderStandard(); return; }
+  renderTabs();
+  $("#app").dataset.view = state.view;
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + state.view));
+  RENDER[state.view]();
+}
+function route() {
+  const hsh = location.hash.slice(1);
+  if (hsh === "standard" || VIEWS.some(v => v.id === hsh)) state.view = hsh;
+  else state.view = innerWidth < 760 ? "standard" : DEFAULT_VIEW;
+  if (state.view !== "standard") state.lastView = state.view;
+  hideTip(); renderAll();
+}
+$("#reset").addEventListener("click", () => { state.filter = "all"; state.pinnedTag = null; closeDrawer(); renderAll(); });
+addEventListener("hashchange", () => { route(); window.scrollTo({ top: 0 }); });
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (state.view === "map") renderAll(); }, 150); });
+
+renderChrome();
+route();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => renderAll());
+</script>
+</body>
+</html>
