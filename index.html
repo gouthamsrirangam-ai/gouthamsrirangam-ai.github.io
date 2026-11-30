@@ -136,6 +136,10 @@ img.badge{border:0;object-fit:contain}
 .uparrow::before{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:1px;background:#4b4e56}
 .uparrow::after{content:"";position:absolute;left:calc(50% - 3px);top:2px;border:3px solid transparent;border-bottom:5px solid #4b4e56;border-top:0}
 .chip{font:400 15px/1 var(--sans);padding:8px 13px;border:1px solid #4a4e58;background:#1b1e24;color:#ececec;border-radius:2px;cursor:pointer;transition:color .12s,border-color .12s,background .12s}
+.chip{display:inline-flex;align-items:center;gap:8px}
+.chip img{width:16px;height:16px;flex:none;transition:opacity .12s}
+.chip img.mono{filter:invert(1) brightness(.9)}
+.stack.focus .chip:not(.hot) img,.chip.unused img{opacity:.35}
 .chip:hover{border-color:#8d94a3}
 .stack.focus .chip:not(.hot),.chip.unused{color:#5c606a;border-color:#30333a;background:#1d2026}
 .chip.hot{border-color:#c9d2e3;color:#fff}
@@ -318,17 +322,42 @@ const FILTERS = [
   { id: "writing",    label: "Writing",    groups: ["writing"] },
 ];
 
-/* Skills view: top of the stack to the bottom. Entry tags that match a chip
-   light it up on hover. */
+/* Skills view: top of the stack to the bottom. Concrete tools only; techniques
+   (GRPO, PPO, distillation...) live in the entry tags. Entry tags that match a
+   chip name exactly light it up on hover. */
 const SKILL_LAYERS = [
-  { label: "Agents",              items: ["LangGraph", "LangChain", "Agentic RAG"] },
-  { label: "Inference",           items: ["vLLM", "Qwen3", "Whisper", "Kokoro"] },
-  { label: "RL & Post-training",  items: ["GRPO", "PPO", "RLVR", "Distillation"] },
-  { label: "Training",            items: ["PyTorch", "Hugging Face", "CUDA", "Gymnasium", "W&B"] },
-  { label: "Data",                items: ["PySpark", "Airflow", "XGBoost", "scikit-learn", "NumPy"] },
+  { label: "Agents & Speech",     items: ["LangGraph", "LangChain", "Whisper", "Kokoro"] },
+  { label: "LLM Stack",           items: ["Hugging Face", "vLLM", "CUDA", "Weights & Biases"] },
+  { label: "Deep Learning & RL",  items: ["PyTorch", "Gymnasium", "MuJoCo"] },
+  { label: "Classical ML",        items: ["scikit-learn", "XGBoost", "NumPy", "Matplotlib"] },
+  { label: "Data Engineering",    items: ["PySpark", "Airflow", "Dataproc", "Dataflow"] },
   { label: "Languages",           items: ["Python", "C++", "SQL"] },
-  { label: "Cloud & Infra",       items: ["GCP", "AWS", "Linux", "Git"], dark: true },
+  { label: "Cloud & Tools",       items: ["GCP", "Vertex AI", "AWS", "SageMaker", "Linux", "Git", "Bitbucket"], dark: true },
 ];
+/* Optional logo per skill. Simple Icons are single-color and get tinted light;
+   skills without an entry show text only. */
+const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/";
+const SIMPLE  = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/";
+const SKILL_LOGOS = {
+  "LangChain":        SIMPLE + "langchain.svg",
+  "Whisper":          SIMPLE + "openai.svg",
+  "Hugging Face":     SIMPLE + "huggingface.svg",
+  "CUDA":             SIMPLE + "nvidia.svg",
+  "Weights & Biases": SIMPLE + "weightsandbiases.svg",
+  "PyTorch":          DEVICON + "pytorch/pytorch-original.svg",
+  "scikit-learn":     DEVICON + "scikitlearn/scikitlearn-original.svg",
+  "NumPy":            DEVICON + "numpy/numpy-original.svg",
+  "Matplotlib":       DEVICON + "matplotlib/matplotlib-original.svg",
+  "PySpark":          DEVICON + "apachespark/apachespark-original.svg",
+  "Airflow":          DEVICON + "apacheairflow/apacheairflow-original.svg",
+  "Python":           DEVICON + "python/python-original.svg",
+  "C++":              DEVICON + "cplusplus/cplusplus-original.svg",
+  "GCP":              DEVICON + "googlecloud/googlecloud-original.svg",
+  "AWS":              SIMPLE + "amazonwebservices.svg",
+  "Linux":            DEVICON + "linux/linux-original.svg",
+  "Git":              DEVICON + "git/git-original.svg",
+  "Bitbucket":        DEVICON + "bitbucket/bitbucket-original.svg",
+};
 
 /* Entries. Dates: "YYYY-MM" (or "YYYY-MM-DD" for writing); end: "present" for ongoing.
    mono = text badge; add  logo: "assets/logos/x.png"  to use an image instead. */
@@ -396,7 +425,7 @@ const ENTRIES = [
       "Benchmark definitions are decoupled from evaluation logic, so new tasks drop in through config rather than code. Ships with GSM8K, MATH, MBPP, HumanEval, LiveCodeBench, MMLU and ARC.",
       "vLLM or Hugging Face backends, resumable runs, sandboxed code execution, multi-GPU tensor parallelism, and a Python API with W&B logging for use inside training loops.",
     ],
-    tags: ["Evaluation", "vLLM", "Hugging Face", "W&B", "Python"],
+    tags: ["Evaluation", "vLLM", "Hugging Face", "Weights & Biases", "Python"],
     links: [{ label: "GitHub", url: GH + "eval-anything", icon: "github" }] },
   { id: "rl-data-prep", group: "projects",
     name: "rl-data-prep", short: "rl-data-prep",
@@ -502,7 +531,7 @@ const THEMES = {
   rl:       ["GRPO", "RLVR", "PPO", "TRPO", "Actor-Critic", "GAE", "Policy Gradient", "REINFORCE", "Reinforcement Learning", "Gymnasium", "MuJoCo"],
   post:     ["GRPO", "RLVR", "Distillation", "Post-training", "PPO", "Data Curation"],
   llm:      ["Qwen3", "vLLM", "Pre-training", "Scaling Laws", "Hallucination", "LLMs", "MLA", "GQA", "Post-training", "Distillation", "LangGraph", "Agentic RAG"],
-  eval:     ["Evaluation", "Ablations", "W&B", "Model Monitoring", "Data Curation"],
+  eval:     ["Evaluation", "Ablations", "Weights & Biases", "Model Monitoring", "Data Curation"],
   classic:  ["Airflow", "PySpark", "XGBoost", "Recommender Systems", "TF-IDF", "Propensity Modeling", "Statistics", "Machine Learning"],
   infra:    ["GCP", "AWS", "MLOps", "vLLM", "Model Monitoring"],
   agents:   ["LangGraph", "Agentic RAG", "Whisper", "Kokoro"],
@@ -863,7 +892,10 @@ function renderSkills() {
     if (i) stackEl.append(h("div", {}), h("div", { class: "uparrow", "aria-hidden": "true" }));
     stackEl.append(h("div", { class: "layer-label", text: L.label }),
       h("div", { class: "layer" + (L.dark ? " dark" : "") }, L.items.map(t => {
-        const c = h("button", { class: "chip" + (state.filter !== "all" && !used.has(t) ? " unused" : "") + (state.pinnedTag === t ? " pinned hot" : ""), type: "button", "data-tag": t, text: t, "aria-pressed": state.pinnedTag === t ? "true" : "false" });
+        const logo = SKILL_LOGOS[t];
+        const c = h("button", { class: "chip" + (state.filter !== "all" && !used.has(t) ? " unused" : "") + (state.pinnedTag === t ? " pinned hot" : ""), type: "button", "data-tag": t, "aria-pressed": state.pinnedTag === t ? "true" : "false" },
+          logo ? h("img", { src: logo, alt: "", width: 16, height: 16, loading: "lazy", class: logo.startsWith(SIMPLE) ? "mono" : null, onerror: ev => ev.target.remove() }) : null,
+          t);
         c.addEventListener("mouseenter", () => focusTag(t));
         c.addEventListener("mouseleave", () => focusTag(state.pinnedTag));
         c.addEventListener("click", () => { state.pinnedTag = state.pinnedTag === t ? null : t; renderSkills(); renderEntries(); focusTag(state.pinnedTag); });
