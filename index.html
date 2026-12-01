@@ -521,7 +521,7 @@ const ENTRIES = [
    A tag may sit in more than one area. Aim for 6–9 areas. */
 const SKILL_AREAS = [
   { label: "Reinforcement Learning", tags: ["Reinforcement Learning", "PPO", "TRPO", "GRPO", "RLVR", "Policy Gradient", "REINFORCE", "Actor-Critic", "GAE", "Gymnasium", "MuJoCo"] },
-  { label: "Post-training",          tags: ["Post-training", "GRPO", "RLVR", "Distillation", "Data Curation"] },
+  { label: "Post-training",          tags: ["Post-training", "GRPO", "RLVR", "Distillation", "LoRA", "Data Curation"] },
   { label: "Pre-training",           tags: ["Pre-training", "MLA", "GQA", "Scaling Laws"] },
   { label: "Evaluation",             tags: ["Evaluation", "Ablations", "Weights & Biases", "Hallucination", "Model Monitoring"] },
   { label: "LLMs & Inference",       tags: ["LLMs", "vLLM", "Qwen3", "Hugging Face"] },
@@ -580,18 +580,16 @@ function fmt(d) {
 const when = e => e.end ? `${fmt(e.start)} – ${fmt(e.end)}` : fmt(e.start);
 
 /* ---------- skill attention ---------- */
-/* Entry -> skill-area attention. Score = number of the entry's tags that fall in an
-   area, scaled so its strongest area is 1; a softmax over areas turns that into
-   weights that sum to 1 per row. Entries with no tag in any area are left out. */
-const TAU = 0.3;
+/* Entry -> skill-area attention. Weight = the share of the entry's tags that fall in
+   each area, so each row sums to 1 and an area with no evidence is exactly 0.
+   Entries with no tag in any area are left out. */
 function skillAttention(entries) {
   const rows = [];
   for (const e of entries) {
     const ev = SKILL_AREAS.map(a => e.tags.filter(t => a.tags.includes(t)));
-    const n = ev.map(m => m.length), mx = Math.max(...n);
-    if (!mx) continue;
-    const ex = n.map(v => Math.exp((v / mx - 1) / TAU)), z = ex.reduce((p, q) => p + q, 0);
-    rows.push({ e, ev, w: ex.map(v => v / z) });
+    const n = ev.map(m => m.length), total = n.reduce((p, q) => p + q, 0);
+    if (!total) continue;
+    rows.push({ e, ev, w: n.map(v => v / total) });
   }
   return rows;
 }
@@ -720,7 +718,7 @@ function renderAttention() {
     readout.innerHTML = "";
     add(readout, [
       h("h4", { text: "How to read this" }),
-      h("p", { style: "margin:0", text: "Each row is a piece of work attending over broad skill areas. Weights are a softmax over how much of the work falls in each area, so each row sums to 1. Hover a cell to see the evidence, or a skill to see where it shows up; click a name to open it." }),
+      h("p", { style: "margin:0", text: "Each row is a piece of work attending over broad skill areas. Each weight is the share of the work's skills that fall in that area, so each row sums to 1. Hover a cell to see the evidence, or a skill to see where it shows up; click a name to open it." }),
       h("div", { class: "ramp" }, "low", h("span", { class: "bar", style: `background:${rampCss}` }), "high"),
     ]);
   }
