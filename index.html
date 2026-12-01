@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1c1c1d">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Goutham Srirangam">
-<meta property="og:description" content="Post-training LLMs from first principles.">
+<meta property="og:description" content="AI engineer focused on reinforcement learning and LLM post-training, grounded in first principles and always digging deeper into optimization, inference and the hardware underneath.">
 <meta property="og:image" content="assets/photo.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c1c1d'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' text-anchor='middle' fill='%23edebe7'%3EG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,20 +118,6 @@ img.badge{border:0;object-fit:contain}
 .readout .chips{margin-top:12px}
 .ramp{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:11.5px;color:var(--muted)}
 .ramp span.bar{display:block;width:120px;height:8px;border-radius:2px}
-
-/* map */
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--text-2);margin:0 0 6px}
-.legend span{display:inline-flex;align-items:center;gap:7px}
-.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.map svg{display:block;width:100%;height:auto}
-.node{cursor:pointer}
-.node text{font-size:14px;fill:var(--text);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;transition:opacity .15s}
-.node circle{transition:opacity .15s}
-.edge{transition:opacity .15s}
-.map.focus .node:not(.on){opacity:.22}
-.map.focus .edge:not(.on){opacity:.04}
-
-.ghead{font:600 10.5px var(--sans)!important;letter-spacing:.11em;fill:var(--faint)}
 
 /* skills */
 .stack{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:26px;align-items:center}
@@ -266,7 +252,6 @@ footer a:hover{color:var(--text)}
   <main class="app" id="app" data-view="attention">
     <aside class="profile" id="profile"></aside>
     <section class="stage" id="stage" aria-live="polite">
-      <div class="view" id="view-map"></div>
       <div class="view" id="view-attention"></div>
       <div class="view" id="view-skills"></div>
     </section>
@@ -293,13 +278,13 @@ footer a:hover{color:var(--text)}
    ===================================================================== */
 const PROFILE = {
   name: "Goutham Srirangam",
-  tagline: "Post-training LLMs from first principles",
+  tagline: "AI engineer focused on reinforcement learning and LLM post-training, grounded in first principles and always digging deeper into optimization, inference and the hardware underneath.",
   photo: "assets/photo.jpg",
   status: "Open to ML / AI engineering roles",       // set to "" to hide the pill
   // First draft — rewrite freely. Plain text, one paragraph.
   summary: "I'm an ML engineer working where learning algorithms meet real systems: reinforcement learning, LLM post-training, and the evaluation that keeps both honest. I spent three years shipping production ML at Tredence Analytics before an MS in Data Science at Indiana University. These days I run post-training experiments on Qwen3, build the data and eval tooling they depend on, and write up the theory as I go.",
   facts: [
-    ["Now",     "GRPO vs. distillation on Qwen3-0.6B, 8×B300"],
+    ["Now",     "OPSD → PPO critic handoff on Qwen3-1.7B"],
     ["Built",   "eval-anything, rl-data-prep"],
     ["Studied", "MS Data Science, Indiana University · 3.89"],
     ["Writes",  "<a href='https://theatomsofai.substack.com/' target='_blank' rel='noopener'>The Atoms of AI</a> on Substack"],
@@ -313,7 +298,7 @@ const PROFILE = {
   ],
 };
 
-const DEFAULT_VIEW = "attention";   // map | attention | skills
+const DEFAULT_VIEW = "attention";   // attention | skills
 
 const GROUPS = {
   experience: { label: "Experience", color: "var(--c-exp)",   hex: "#338ced" },
@@ -412,15 +397,14 @@ const ENTRIES = [
 
   // ---------------- Projects
   { id: "post-training", group: "projects",
-    name: "Post-Training Experiments", short: "Post-training runs",
-    title: "Post-Training LLM Experiments", sub: "RLVR, distillation and sequencing on Qwen3-0.6B",
-    start: "2026-09", end: "present",
+    name: "Critic Bootstrapping: OPSD → PPO", short: "OPSD → PPO", short: "Post-training",
+    title: "Critic Bootstrapping from Self-Distillation", sub: "Handing off from OPSD to PPO on Qwen3-1.7B",
+    start: "2026-11", end: "present",
     bullets: [
-      "Eight parallel post-training runs on Qwen3-0.6B across 8×B300 GPUs, comparing RLVR via GRPO, teacher distillation (Qwen3-8B → 0.6B) and on-policy self-distillation (STaR-style) on GSM8K, MATH and MBPP.",
-      "Ablating squared KL against cross-entropy as the distillation loss, using squared KL's adaptive gradient scaling to stabilize training on weaker base models.",
-      "Testing whether order matters: GRPO → OPSD versus OPSD → GRPO, to measure how reinforcement and distillation interact when composed.",
-    ],
-    tags: ["GRPO", "RLVR", "Distillation", "Qwen3", "Post-training", "Evaluation"],
+      "On-policy self-distillation (OPSD) gives dense per-token feedback from a frozen copy of the model that sees the reference solution, but it plateaus at that teacher's level. PPO optimizes correctness directly, but it needs a calibrated critic.",
+      "Testing whether a critic trained on OPSD's own rollouts, at no extra rollout cost, lets PPO keep improving after OPSD stalls. At step 50 the run forks into four branches: OPSD continued, PPO with this critic, PPO with a standard warm-up critic, and PPO with a cold critic.",
+      "Also comparing a squared per-position KL loss with vanilla forward KL. One frozen base model serves as teacher, policy and critic through separate LoRA adapters, evaluated on MATH-500, GSM8K and IFEval, with hypotheses and kill criteria fixed in advance.",],
+    tags: ["Distillation", "PPO", "Actor-Critic", "GAE", "LoRA", "Qwen3", "Post-training", "Evaluation"],
     links: [] },
   { id: "eval-anything", group: "projects",
     name: "eval-anything", short: "eval-anything",
@@ -532,31 +516,6 @@ const ENTRIES = [
 ];
 
 
-/* Map view: hand-picked connections between entries (by id), each with the reason
-   shown on hover. Only these lines are drawn. */
-const MAP_LINKS = [
-  // post-training pipeline
-  { from: "eval-anything",  to: "post-training",  why: "Scores every post-training run" },
-  { from: "rl-data-prep",   to: "post-training",  why: "Builds the RLVR and distillation training sets" },
-  { from: "rl-data-prep",   to: "eval-anything",  why: "Built on eval-anything for loading, generation and scoring" },
-  { from: "post-training",  to: "w-grpo",         why: "GRPO is the RL method in the runs" },
-  // reinforcement learning
-  { from: "ppo",            to: "w-ppo",          why: "Implemented PPO from scratch, then wrote about it" },
-  { from: "ppo",            to: "w-grpo",         why: "GRPO is PPO without the learned value model" },
-  { from: "ppo",            to: "iu",             why: "Done at Indiana University" },
-  { from: "w-pg",           to: "w-ac",           why: "The Atoms of AI series: Pt 2 → Pt 3" },
-  { from: "w-ac",           to: "w-ppo",          why: "The Atoms of AI series: Pt 3 → Pt 4" },
-  { from: "w-ppo",          to: "w-grpo",         why: "The Atoms of AI series: Pt 4 → Pt 5" },
-  // career and education
-  { from: "tredence-da",    to: "tredence-mle",   why: "Promoted from Data Analyst to ML Engineer" },
-  { from: "nit",            to: "iu",             why: "B.E. in Civil Engineering, then MS in Data Science" },
-  { from: "clip",           to: "iu",             why: "Done at Indiana University" },
-  // LLMs
-  { from: "parameter-golf", to: "w-scaling",      why: "Pre-training under a hard budget, and the scaling laws behind it" },
-  { from: "eval-anything",  to: "w-halluc",       why: "Benchmarks that reward guessing, and a harness for running them" },
-  { from: "w-scaling",      to: "w-halluc",       why: "Both essays on how LLMs behave" },
-];
-
 /* Attention view: broad skill areas (the columns). Each entry attends over these
    through its tags, so keep the list short and every tag in at least one area.
    A tag may sit in more than one area. Aim for 6–9 areas. */
@@ -586,7 +545,6 @@ const ICON = {
   close: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
 };
 const VIEWS = [
-  { id: "map", label: "Map" },
   { id: "attention", label: "Attention" },
   { id: "skills", label: "Skills" },
 ];
@@ -822,113 +780,6 @@ function renderAttention() {
 }
 
 /* =====================================================================
-   VIEW: MAP (columns: career -> projects -> writing; lines = MAP_LINKS)
-   ===================================================================== */
-const MAP_COLUMNS = [
-  { label: "Experience & Education", groups: ["experience", "education"], side: "left" },
-  { label: "Projects",               groups: ["projects"],                side: "right" },
-  { label: "Writing",                groups: ["writing"],                 side: "right" },
-];
-function renderMap() {
-  const root = $("#view-map"); root.innerHTML = "";
-  const E = visible(); if (!E.length) return;
-  const W = Math.max(640, root.clientWidth || $("#stage").clientWidth || 900);
-  const LBL = 14, TOP = 46, ROW = 46;
-
-  // nodes per column (empty columns are dropped when a filter hides them)
-  const cols = MAP_COLUMNS.map(c => ({ ...c, nodes: E.filter(e => c.groups.includes(e.group)).map(e => ({ e, w: textW(e.name, LBL) })) }))
-    .filter(c => c.nodes.length);
-  const byNode = new Map(cols.flatMap((c, ci) => c.nodes.map(n => (n.ci = ci, [n.e.id, n]))));
-  const links = MAP_LINKS.filter(l => byNode.has(l.from) && byNode.has(l.to)).map(l => ({ a: byNode.get(l.from), b: byNode.get(l.to), why: l.why }));
-  const nbrs = new Map([...byNode.values()].map(n => [n, []]));
-  links.forEach(l => { nbrs.get(l.a).push(l.b); nbrs.get(l.b).push(l.a); });
-
-  // order each column by the average row of its neighbours (barycenter), a few sweeps,
-  // so lines cross as little as possible; ties keep the content order
-  const rowOf = n => cols[n.ci].nodes.indexOf(n) / Math.max(1, cols[n.ci].nodes.length - 1);
-  for (let sweep = 0; sweep < 8; sweep++) {
-    for (const c of cols) {
-      const key = new Map(c.nodes.map((n, i) => {
-        const nb = nbrs.get(n);
-        return [n, nb.length ? nb.reduce((s, m) => s + rowOf(m), 0) / nb.length : i / Math.max(1, c.nodes.length - 1)];
-      }));
-      c.nodes.sort((p, q) => key.get(p) - key.get(q));
-    }
-  }
-
-  // column x positions: the left column's labels sit to its left, the others' to their
-  // right; the empty space between one column's labels and the next column is equal
-  const maxW = c => Math.max(...c.nodes.map(n => n.w));
-  const blockW = c => c.side === "left" ? 0 : maxW(c) + 22;   // dot -> end of label
-  const xs = [cols[0].side === "left" ? maxW(cols[0]) + 24 : 12];
-  if (cols.length > 1) {
-    const last = W - maxW(cols[cols.length - 1]) - 30;
-    const gap = (last - xs[0] - cols.slice(0, -1).reduce((s, c) => s + blockW(c), 0)) / (cols.length - 1);
-    for (let i = 1; i < cols.length; i++) xs.push(xs[i - 1] + blockW(cols[i - 1]) + gap);
-  }
-  const maxRows = Math.max(...cols.map(c => c.nodes.length));
-  const H = TOP + maxRows * ROW + 10;
-  cols.forEach((c, ci) => {
-    const span = (maxRows - 1) * ROW, step = c.nodes.length > 1 ? span / (c.nodes.length - 1) : 0;
-    c.nodes.forEach((n, i) => { n.X = xs[ci]; n.Y = TOP + 18 + (c.nodes.length > 1 ? i * step : span / 2); });
-  });
-
-  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Map of entries; lines connect work that builds on, was done at, or is written about another entry." });
-  cols.forEach((c, ci) => svg.append(s("text", { class: "ghead", x: xs[ci], y: 14, "text-anchor": c.side === "left" ? "end" : "start", text: c.label.toUpperCase() })));
-
-  // lines: straight between columns, an arc beside the column within one
-  const edgeG = s("g"), nodeG = s("g");
-  links.forEach(l => {
-    let d;
-    if (l.a.ci === l.b.ci) {
-      const dir = cols[l.a.ci].side === "left" ? 1 : -1, bulge = dir * (22 + Math.abs(l.b.Y - l.a.Y) * 0.22);
-      d = `M${l.a.X},${l.a.Y} Q${l.a.X + bulge},${(l.a.Y + l.b.Y) / 2} ${l.b.X},${l.b.Y}`;
-    } else {
-      // leave a right-labelled node from the end of its label, not through it
-      const [p, q] = l.a.ci < l.b.ci ? [l.a, l.b] : [l.b, l.a];
-      const px = cols[p.ci].side === "left" ? p.X : p.X + p.w + 20;
-      d = `M${px},${p.Y} L${q.X},${q.Y}`;
-    }
-    l.el = s("path", { class: "edge", d, fill: "none", stroke: "#7b8aa6", "stroke-opacity": 0.6, "stroke-width": 2 });
-    const hit = s("path", { d, fill: "none", stroke: "transparent", "stroke-width": 12, style: "cursor:help" });
-    hit.addEventListener("mousemove", ev => { focus([l.a, l.b], [l]); showTip(`<b>${esc(l.a.e.name)} — ${esc(l.b.e.name)}</b><br>${esc(l.why)}`, ev); });
-    hit.addEventListener("mouseleave", unfocus);
-    edgeG.append(l.el, hit);
-  });
-  const all = [...byNode.values()];
-  function focus(ns, ls) {
-    svg.parentNode.classList.add("focus");
-    all.forEach(m => m.el.classList.toggle("on", ns.includes(m)));
-    links.forEach(k => k.el.classList.toggle("on", ls.includes(k)));
-  }
-  function unfocus() { svg.parentNode.classList.remove("focus"); hideTip(); }
-
-  all.forEach(n => {
-    const G = GROUPS[n.e.group], left = cols[n.ci].side === "left";
-    const c = G.hollow
-      ? s("circle", { cx: n.X, cy: n.Y, r: 6.5, fill: "var(--bg)", stroke: G.hex, "stroke-width": 2.5 })
-      : s("circle", { cx: n.X, cy: n.Y, r: 7, fill: G.hex, stroke: "var(--bg)", "stroke-width": 2 });
-    const t = s("text", { x: n.X + (left ? -14 : 14), y: n.Y + 5, "text-anchor": left ? "end" : "start", text: n.e.name });
-    n.el = s("g", { class: "node", tabindex: 0, role: "button", "aria-label": `Open ${n.e.title}` },
-      s("rect", { x: left ? n.X - n.w - 18 : n.X - 10, y: n.Y - 13, width: n.w + 28, height: 26, fill: "transparent" }), c, t);
-    n.el.addEventListener("mouseenter", ev => {
-      const mine = links.filter(l => l.a === n || l.b === n);
-      focus([n, ...nbrs.get(n)], mine);
-      const rel = mine.map(l => `<br>· ${esc((l.a === n ? l.b : l.a).e.name)}: <span class="m">${esc(l.why)}</span>`).join("");
-      showTip(`<b>${esc(n.e.title)}</b><br><span class="m">${esc(GROUPS[n.e.group].label)} · ${esc(when(n.e))}</span>${rel}`, ev);
-    });
-    n.el.addEventListener("mousemove", ev => showTip(tip.innerHTML, ev));
-    n.el.addEventListener("mouseleave", unfocus);
-    onActivate(n.el, () => { hideTip(); openDrawer(n.e.id); });
-    nodeG.append(n.el);
-  });
-  svg.append(edgeG, nodeG);
-
-  root.append(h("div", { class: "map" }, svg),
-    h("p", { class: "caption", text: "How my work connects: what builds on what, where it was done, and what I wrote about it. Hover a line or a name to see why; click a name to open it." }));
-}
-
-/* =====================================================================
    VIEW: SKILLS (stack + entry list)
    ===================================================================== */
 let stackEl = null, listEl = null;
@@ -1067,7 +918,7 @@ function renderTabs() {
   VIEWS.forEach(x => v.append(h("button", { class: "tab", type: "button", "aria-pressed": String(state.view === x.id), text: x.label,
     onclick: () => { location.hash = x.id; } })));
 }
-const RENDER = { map: renderMap, attention: renderAttention, skills: () => { renderSkills(); renderEntries(); } };
+const RENDER = { attention: renderAttention, skills: () => { renderSkills(); renderEntries(); } };
 function renderAll() {
   const std = state.view === "standard";
   $("#app").hidden = std; $("#standard").hidden = !std; $("#controls").hidden = std;
@@ -1088,7 +939,6 @@ function route() {
 }
 $("#reset").addEventListener("click", () => { state.filter = "all"; state.pinnedTag = null; closeDrawer(); renderAll(); });
 addEventListener("hashchange", () => { route(); window.scrollTo({ top: 0 }); });
-let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (state.view === "map") renderAll(); }, 150); });
 
 renderChrome();
 route();
